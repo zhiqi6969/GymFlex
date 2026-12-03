@@ -1,0 +1,10 @@
+<%- include('partials/header') %>
+<section class="auth-wrap"><div class="auth-intro"><span class="eyebrow">GET STARTED</span><h1>Join the stronger side.</h1><p>Create a GymFlex account to select memberships and track your transactions.</p></div>
+<form class="form-card" action="/register" method="post"><h2>Create account</h2>
+<input type="hidden" name="_csrf" value="<%= csrfToken %>">
+<label for="name">Full name</label><input id="name" name="name" type="text" maxlength="100" minlength="2" autocomplete="name" required>
+<label for="email">Email address</label><input id="email" name="email" type="email" maxlength="191" autocomplete="email" required>
+<label for="password">Password (at least 10 characters)</label><input id="password" name="password" type="password" minlength="10" maxlength="128" autocomplete="new-password" required>
+<button class="button button-block" type="submit">Create account →</button><p class="form-note">Already a member? <a href="/login">Log in</a></p>
+</form></section>
+<%- include('partials/footer') %>

@@ -1,0 +1,5 @@
+<%- include('partials/header') %>
+<div class="page-heading"><span class="eyebrow">SIMULATED QR · NOT PAYNOW</span><h1>QR payment demonstration</h1><p>This is only a demo of a QR-based payment alternative. No real money can be transferred.</p></div>
+<div class="qr-card"><img alt="Simulated GymFlex demo QR containing an internal text reference only" src="<%= qr %>" width="250" height="250">
+<div><h2>Order #<%= order.id %></h2><p><%= order.plan_name %></p><div class="plan-price"><%= money(order.amount_cents) %></div><p><strong>Demo reference:</strong> <%= order.provider_reference %></p><p class="muted">An admin can mark this *simulated* result as approved or declined. Real PayNow payments would require bank/provider confirmation.</p><a class="button" href="/orders/<%= order.id %>/result">Check status →</a></div></div>
+<%- include('partials/footer') %>

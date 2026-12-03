@@ -1,0 +1,10 @@
+<%- include('partials/header') %>
+<div class="page-heading"><span class="eyebrow">MY SPACE</span><h1>Welcome, <%= user.name %>.</h1><p>View your gym memberships and expiry dates.</p></div>
+<div class="section-heading"><h2>My memberships</h2><a class="text-link" href="/memberships">Buy another plan →</a></div>
+<% if (!memberships.length) { %><div class="empty-state"><h3>No memberships yet</h3><p>Choose your first GymFlex plan to get started.</p><a class="button" href="/memberships">Explore plans</a></div><% } else { %>
+<div class="tile-grid"><% memberships.forEach(function(m){ %>
+<article class="data-card"><div class="card-title-row"><h3><%= m.plan_name %></h3><span class="status status-<%= m.current_status.toLowerCase() %>"><%= m.current_status %></span></div>
+<dl class="data-list"><div><dt>Starts</dt><dd><%= dateLabel(m.starts_at) %></dd></div><div><dt>Ends</dt><dd><%= dateLabel(m.ends_at) %></dd></div></dl><a class="text-link" href="/transactions/<%= m.order_id %>">View purchase →</a></article>
+<% }); %></div><% } %>
+<div class="callout callout-small"><div><h2>Every payment, one place.</h2><p>Review previous orders and their latest payment outcomes.</p></div><a class="button button-outline" href="/transactions">My transactions</a></div>
+<%- include('partials/footer') %>

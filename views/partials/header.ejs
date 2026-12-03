@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="GymFlex membership management and payment technology demonstration">
+  <title><%= title || 'GymFlex' %> | GymFlex</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="/" aria-label="GymFlex home"><span class="brand-mark">GF</span><span>GYM<span class="accent">FLEX</span></span></a>
+      <nav aria-label="Primary navigation" class="nav-links">
+        <a href="/">Home</a><a href="/memberships">Memberships</a>
+        <% if (user) { %>
+          <a href="/dashboard">My Membership</a><a href="/transactions">Transactions</a>
+          <% if (user.role === 'admin') { %><a href="/admin">Admin</a><% } %>
+          <form action="/logout" method="post" class="inline-form"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="nav-logout" type="submit">Logout</button></form>
+        <% } else { %>
+          <a href="/login">Login</a><a class="button button-small" href="/register">Join now</a>
+        <% } %>
+      </nav>
+    </div>
+  </header>
+  <main class="container page-body">
+    <% if (flash) { %><div class="notice notice-<%= flash.kind === 'success' ? 'success' : 'warning' %>" role="status"><%= flash.message %></div><% } %>

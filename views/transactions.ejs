@@ -1,0 +1,7 @@
+<%- include('partials/header') %>
+<div class="page-heading"><span class="eyebrow">MY PAYMENTS</span><h1>Transaction history.</h1><p>Every transaction is saved in MySQL with an auditable payment status.</p></div>
+<% if(!orders.length){ %><div class="empty-state"><h3>No transactions yet</h3><p>Purchase a membership to see your payments here.</p><a class="button" href="/memberships">Choose a plan</a></div><% } else { %>
+<div class="table-scroll"><table><thead><tr><th>Order</th><th>Membership</th><th>Amount</th><th>Method</th><th>Payment status</th><th>Date</th><th>Details</th></tr></thead><tbody>
+<% orders.forEach(function(o){ %><tr><td>#<%= o.id %></td><td><%= o.plan_name %></td><td><%= money(o.amount_cents) %></td><td><%= o.method %></td><td><span class="status status-<%= o.payment_status.toLowerCase() %>"><%= o.payment_status %></span></td><td><%= dateLabel(o.created_at) %></td><td><a class="text-link" href="/transactions/<%= o.id %>">View →</a></td></tr><% }); %>
+</tbody></table></div><% } %>
+<%- include('partials/footer') %>

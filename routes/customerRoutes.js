@@ -1,0 +1,11 @@
+const router=require('express').Router();const {requireLogin}=require('../middleware/auth');const c=require('../controllers/customerController');
+router.use(requireLogin);
+router.get('/dashboard',c.dashboard);
+router.get('/checkout/:id',c.checkout);
+router.post('/checkout/:id',c.placeOrder);
+router.get('/orders/:id/pay',c.pay);
+router.get('/orders/:id/result',c.result);
+router.get('/transactions',c.transactions);
+router.get('/transactions/:id',c.details);
+router.post('/refunds/:id/request',c.requestRefund);
+module.exports=router;

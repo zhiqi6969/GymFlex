@@ -1,0 +1,16 @@
+<%- include('partials/header') %>
+<div class="page-heading"><span class="eyebrow">PLANS &amp; PRICING</span><h1>Find your fit.</h1><p>Simple one-time membership purchases with no automatic renewal.</p></div>
+<% if (!plans.length) { %><div class="empty-state">There are no active membership plans at the moment. Please check back later.</div><% } else { %>
+<div class="plan-grid">
+<% plans.forEach(function(plan,idx){ %>
+<article class="plan-card <%= idx===1?'plan-featured':'' %>"><div class="plan-top"><span class="pill"><%= plan.duration_days %> day<%= plan.duration_days===1?'':'s' %></span><span class="muted">GYMFLEX ACCESS</span></div>
+<h2><%= plan.name %></h2><div class="plan-price"><%= money(plan.price_cents) %><span> / one-time</span></div>
+<p><%= plan.description %></p>
+<ul class="tick-list"><li>Gym access for <%= plan.duration_days %> day<%= plan.duration_days===1?'':'s' %></li><li>Secure test-mode checkout</li><li>Online payment history</li></ul>
+<a class="button button-block" href="<%= user ? '/checkout/'+plan.id : '/login' %>"><%= user ? 'Choose this plan' : 'Log in to select' %> →</a>
+</article>
+<% }); %>
+</div>
+<% } %>
+<p class="info-strip">Memberships are activated only after a verified approved payment (or a clearly marked simulated outcome during local demonstration).</p>
+<%- include('partials/footer') %>

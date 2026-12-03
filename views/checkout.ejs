@@ -1,0 +1,7 @@
+<%- include('partials/header') %>
+<div class="page-heading"><span class="eyebrow">CHECKOUT · STEP 1 OF 2</span><h1>Review your membership.</h1><p>Confirm your selection before creating an order.</p></div>
+<div class="checkout-grid"><div class="data-card"><h2><%= plan.name %></h2><p><%= plan.description %></p><ul class="tick-list"><li>Membership length: <%= plan.duration_days %> days</li><li>No automatic renewal</li><li>Activate after an approved payment</li></ul></div>
+<form class="form-card" method="post" action="/checkout/<%= plan.id %>"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><h2>Order summary</h2>
+<div class="summary-line"><span><%= plan.name %></span><strong><%= money(plan.price_cents) %></strong></div><div class="summary-line"><span>Membership period</span><span><%= plan.duration_days %> days</span></div><div class="summary-line summary-total"><span>Total due</span><strong><%= money(plan.price_cents) %></strong></div>
+<p class="form-note">The total is retrieved from MySQL on the server. The browser does not choose the price.</p><button class="button button-block" type="submit">Create order and continue →</button><a class="subtle-link" href="/memberships">← Change membership</a></form></div>
+<%- include('partials/footer') %>

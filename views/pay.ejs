@@ -1,0 +1,17 @@
+<%- include('partials/header') %>
+<div class="page-heading"><span class="eyebrow">CHECKOUT · STEP 2 OF 2</span><h1>Choose payment method.</h1><p>Order #<%= order.id %> · <%= order.plan_name %> · <%= money(order.amount_cents) %></p></div>
+<div class="tile-grid">
+<article class="data-card"><span class="eyebrow">PAYMENT PROVIDER</span><h2>Stripe test checkout</h2><p>Use a hosted provider sandbox. GymFlex does not collect card details.</p>
+<% if (order.provider==='stripe' && order.payment_status==='PENDING') { %>
+  <p class="notice notice-warning">An existing Stripe checkout has been opened. If it is no longer needed, you can expire the test session.</p>
+  <form method="post" action="/payments/<%= order.id %>/stripe-expire"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button type="submit" class="button button-outline">Expire Stripe TEST session (mark declined)</button></form>
+  <% } else if (order.provider==='stripe_initializing') { %>
+  <p class="notice notice-warning">Checkout is being prepared. Refresh in a moment; if this remains stuck, ask the developer to inspect the server log.</p>
+  <% } else if (order.provider==='unselected' && stripeEnabled) { %><form action="/payments/<%= order.id %>/stripe" method="post"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="button button-block" type="submit">Go to Stripe test checkout →</button></form>
+<% } else { %><div class="notice notice-warning">Stripe is not configured. Add test-mode keys to your local .env and configure the test webhook.</div><% } %></article>
+<% if (demoEnabled) { %><article class="data-card"><span class="eyebrow">SIMULATED · LOCAL ONLY</span><h2>Mock card outcomes</h2><p>Choose a simulated status for testing. This is not a provider transaction and does not transfer money.</p>
+<div class="demo-buttons"><% ['APPROVED','PENDING','DECLINED'].forEach(function(status){ %><form action="/payments/<%= order.id %>/demo" method="post"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="outcome" value="<%= status %>"><button class="button button-outline" type="submit"><%= status %></button></form><% }) %></div></article>
+<article class="data-card"><span class="eyebrow">PAYMENT ALTERNATIVE</span><h2>QR-inspired demonstration</h2><p>Generate a clearly simulated QR reference. An administrator can review the demo payment; this is not PayNow or a real transfer.</p><form action="/payments/<%= order.id %>/qr" method="post"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="button button-outline button-block" type="submit">Open simulated QR →</button></form></article><% } %>
+</div>
+<p class="info-strip">An order remains pending until GymFlex receives a valid provider event or a clearly labelled development-only simulation. Returning from Stripe does not by itself confirm payment.</p>
+<%- include('partials/footer') %>
